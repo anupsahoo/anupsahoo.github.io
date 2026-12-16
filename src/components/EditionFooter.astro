@@ -1,0 +1,43 @@
+---
+import { editions, TRUST_LAYER_REPO } from "../data/trust-layer";
+
+interface Props {
+  issue: number;
+}
+
+const { issue } = Astro.props;
+const at = editions.findIndex(e => e.issue === issue);
+const current = editions[at];
+const prev = editions[at - 1];
+const next = editions[at + 1];
+---
+<aside class="tl-foot">
+  <div class="tl-foot-code">
+    <p class="tl-foot-label">The code for this edition</p>
+    <p class="tl-foot-text">One script, standard library only. The same check runs on your own agent's logs.</p>
+    <div class="tl-foot-buttons">
+      <a class="tl-foot-primary" href={TRUST_LAYER_REPO} target="_blank" rel="noopener noreferrer">Star the code on GitHub</a>
+      <a class="tl-foot-secondary" href={`${TRUST_LAYER_REPO}/tree/main/editions/${current.folder}`} target="_blank" rel="noopener noreferrer">Open this edition's folder</a>
+    </div>
+  </div>
+  <nav class="tl-foot-nav" aria-label="More editions">
+    {prev ? <a href={prev.href}><span>Previous · Issue {prev.issue}</span>{prev.title}</a> : <span></span>}
+    {next ? <a href={next.href} class="tl-foot-next"><span>Next · Issue {next.issue}</span>{next.title}</a> : <a href="/trust-layer" class="tl-foot-next"><span>All editions</span>The Trust Layer</a>}
+  </nav>
+</aside>
+<style>
+  .tl-foot { margin: 3rem 0 1rem; }
+  .tl-foot-code { background: #14213d; color: #fff; border-radius: 12px; padding: 1.5rem; }
+  .tl-foot-label { font-size: .75rem; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: #fca311; margin: 0 0 .4rem; }
+  .tl-foot-text { margin: 0 0 1rem; color: #e5e7eb; }
+  .tl-foot-buttons { display: flex; flex-wrap: wrap; gap: .75rem; }
+  .tl-foot a { text-decoration: none; }
+  .tl-foot-primary { background: #fca311; color: #14213d; font-weight: 700; padding: .6rem 1rem; border-radius: 8px; }
+  .tl-foot-secondary { border: 1px solid #5b6a8a; color: #fff; font-weight: 600; padding: .6rem 1rem; border-radius: 8px; }
+  .tl-foot-nav { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; margin-top: 1rem; }
+  .tl-foot-nav a { border: 1px solid #e5e7eb; border-radius: 12px; padding: 1rem; color: #111827; font-weight: 600; line-height: 1.35; }
+  .tl-foot-nav a:hover { border-color: #fca311; }
+  .tl-foot-nav span { display: block; font-size: .75rem; font-weight: 600; color: #6b7280; margin-bottom: .3rem; }
+  .tl-foot-next { text-align: right; }
+  @media (max-width: 640px) { .tl-foot-nav { grid-template-columns: 1fr; } .tl-foot-next { text-align: left; } }
+</style>

@@ -1,6 +1,7 @@
 ---
 import BaseLayout from "../layouts/BaseLayout.astro";
 import SubscribeModule from "../components/SubscribeModule.astro";
+import { editions, TRUST_LAYER_REPO } from "../data/trust-layer";
 
 const knowledgeAreas = [
   {
@@ -72,6 +73,30 @@ const categories = [
     <div class="divider-line"></div>
   </section>
 
+  <!-- The Trust Layer -->
+  <section class="max-w-content mx-auto px-6 pt-20">
+    <div class="flex flex-col md:flex-row md:items-end md:justify-between gap-6 mb-10">
+      <div>
+        <p class="section-label">The Trust Layer</p>
+        <h2 class="text-headline font-bold text-text">Evals you can run, one edition a week</h2>
+        <p class="text-text-secondary leading-relaxed mt-2 max-w-2xl">Every edition ships with one script. Every number in the article comes out of it, and every step runs live in your browser.</p>
+      </div>
+      <div class="flex flex-wrap gap-3 shrink-0">
+        <a href="/trust-layer" class="btn-secondary text-sm">All editions</a>
+        <a href={TRUST_LAYER_REPO} target="_blank" rel="noopener noreferrer" class="btn-primary text-sm">Star the code on GitHub</a>
+      </div>
+    </div>
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+      {editions.slice().reverse().map(e => (
+        <a href={e.href} class="card-interactive group">
+          <p class="text-xs font-semibold tracking-wide uppercase text-text-muted mb-2">Issue {e.issue}</p>
+          <h3 class="text-title font-semibold text-text mb-3 group-hover:text-accent transition-colors">{e.title}</h3>
+          <p class="text-text-secondary leading-relaxed"><span class="font-bold text-text">{e.number}</span> {e.line}</p>
+        </a>
+      ))}
+    </div>
+  </section>
+
   <!-- Knowledge Areas -->
   <section class="max-w-content mx-auto px-6 py-20">
     <div class="text-center mb-12">
@@ -117,7 +142,7 @@ const categories = [
         <p class="section-label">About</p>
         <h2 class="text-title font-bold text-text mb-3">Built by Anup Sahoo</h2>
         <p class="text-text-secondary leading-relaxed mb-4">
-          Currently working at Valtech in collaboration with Louis Vuitton on AI transformation. This platform distills enterprise AI engineering knowledge into structured, actionable resources for engineering leaders and practitioners.
+          I build agents and then try to break them. This site turns what I learn into structured, runnable resources for engineering leaders and practitioners.
         </p>
         <a href="/about" class="btn-ghost text-sm !px-0 text-accent hover:text-accent-dark">
           Learn more →

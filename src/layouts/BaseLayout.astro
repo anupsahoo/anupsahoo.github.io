@@ -23,6 +23,7 @@ const canonical = canonicalUrl || new URL(Astro.url.pathname, siteUrl).href;
 const fullOgImage = ogImage.startsWith("http") ? ogImage : `${siteUrl}${ogImage}`;
 
 const navLinks = [
+  { href: "/trust-layer", label: "Trust Layer" },
   { href: "/ai-landscape", label: "AI Landscape" },
   { href: "/architecture", label: "Architecture" },
   { href: "/playbooks", label: "Playbooks" },

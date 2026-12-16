@@ -1,0 +1,64 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import SubscribeModule from "../components/SubscribeModule.astro";
+import { editions, TRUST_LAYER_REPO } from "../data/trust-layer";
+
+const newestFirst = editions.slice().reverse();
+---
+
+<BaseLayout title="The Trust Layer, by Anup Sahoo" description="A weekly newsletter on evals and agent reliability. Every edition ships with one script, and every step runs live in your browser.">
+
+  <section class="relative overflow-hidden">
+    <div class="absolute inset-0 bg-gradient-to-b from-accent/5 via-transparent to-transparent"></div>
+    <div class="relative max-w-content mx-auto px-6 pt-20 pb-14">
+      <div class="max-w-3xl">
+        <p class="section-label mb-4">The Trust Layer</p>
+        <h1 class="text-display font-extrabold text-text mb-6">
+          I build agents and then<br/>
+          <span class="gradient-text">try to break them</span>
+        </h1>
+        <p class="text-lg text-text-secondary leading-relaxed mb-8 max-w-2xl">
+          A weekly newsletter on evals and agent reliability. Every edition ships with one script. Every number in the article comes out of that script, and every step runs live in your browser.
+        </p>
+        <div class="flex flex-wrap gap-3">
+          <a href={TRUST_LAYER_REPO} target="_blank" rel="noopener noreferrer" class="btn-primary">Star the code on GitHub</a>
+          <a href="/newsletter" class="btn-secondary">Get the next edition</a>
+        </div>
+      </div>
+    </div>
+    <div class="divider-line"></div>
+  </section>
+
+  <section class="max-w-content mx-auto px-6 py-16">
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+      {newestFirst.map(e => (
+        <a href={e.href} class="card-interactive group !p-0 overflow-hidden">
+          <img src={e.cover} alt={e.title} loading="lazy" class="w-full h-auto block border-b border-border" />
+          <div class="p-6">
+            <p class="text-xs font-semibold tracking-wide uppercase text-text-muted mb-2">Issue {e.issue}</p>
+            <h2 class="text-title font-semibold text-text mb-3 group-hover:text-accent transition-colors">{e.title}</h2>
+            <p class="text-text-secondary leading-relaxed"><span class="font-bold text-text">{e.number}</span> {e.line}</p>
+          </div>
+        </a>
+      ))}
+    </div>
+  </section>
+
+  <section class="border-y border-border bg-surface-50">
+    <div class="max-w-content mx-auto px-6 py-16">
+      <p class="section-label">Run it on your own agent</p>
+      <h2 class="text-headline font-bold text-text mb-4">Three checks, one file, nothing to install</h2>
+      <p class="text-text-secondary leading-relaxed max-w-2xl mb-6">
+        Point the same counts at your own logs. Does the agent pass every time, does the judge agree with a human beyond luck, and did the agent do it or only say it.
+      </p>
+      <pre class="bg-[#14213d] text-[#e5e5e5] rounded-xl p-5 text-sm overflow-x-auto max-w-2xl"><code>git clone https://github.com/anupsahoo/trust-layer
+cd trust-layer
+python3 check.py passk samples/runs.csv</code></pre>
+    </div>
+  </section>
+
+  <section class="max-w-content mx-auto px-6 py-16">
+    <SubscribeModule variant="full" />
+  </section>
+
+</BaseLayout>
