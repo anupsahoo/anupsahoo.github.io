@@ -38,4 +38,13 @@ export const editions = [
     cover: "/trust-layer/19/TL_19_cover.webp",
     folder: "tl-19-pass-k",
   },
+  {
+    issue: 20,
+    href: "/trust-layer/20",
+    title: "Every Agent Passed. The Team Failed.",
+    number: "150 of 200",
+    line: "refunds were right for the customer. Every agent's own test was above 94%.",
+    cover: "/trust-layer/20/TL_20_cover.webp",
+    folder: "tl-20-team",
+  },
 ];
