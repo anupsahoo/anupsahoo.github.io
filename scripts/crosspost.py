@@ -1,14 +1,19 @@
 """Turn each Trust Layer edition page into Markdown for dev.to, Hashnode and similar sites.
 
-Reads src/pages/trust-layer/NN.astro, writes crosspost/tl-NN.md with dev.to front matter
+Reads src/editions/NN.astro, writes crosspost/tl-NN.md with dev.to front matter
 (published: false, canonical_url pointing back at this blog). Standard library only.
 
-  python3 scripts/crosspost.py
+Only editions that are live by their date in src/data/trust-layer.ts are written.
+--all also writes scheduled ones (the copies stay unpublished; they are for reference).
+
+  python3 scripts/crosspost.py [--all]
 """
 from __future__ import annotations
 
 import json
 import re
+import sys
+from datetime import datetime, timezone
 from html import unescape
 from html.parser import HTMLParser
 from pathlib import Path
@@ -103,9 +108,9 @@ def build(page: Path) -> Path:
         "---",
         f"*This is edition {n} of The Trust Layer. It was first published at [{url.replace('https://', '')}]({url}), where every step runs live in your browser.*",
         f"*The code is in [anupsahoo/trust-layer]({REPO + ('/tree/main/editions/' + folder.group(1) if folder else '')}). The same check runs on your own agent's logs with `check.py`.*",
-        f"*I publish one edition a week. [Subscribe to The Trust Layer]({NEWSLETTER}).*",
+        f"*I publish one edition every two weeks. [Subscribe to The Trust Layer]({NEWSLETTER}).*",
     ]
-    front = ["---", f"title: {json.dumps(title)}", "published: false", f"description: {json.dumps(description)}",
+    front = ["---", f"title: {json.dumps(title, ensure_ascii=False)}", "published: false", f"description: {json.dumps(description, ensure_ascii=False)}",
              f"tags: {TAGS}", f"canonical_url: {url}"] + ([f"cover_image: {cover}"] if cover else []) + ["---", ""]
     out = ROOT / "crosspost" / f"tl-{n}.md"
     out.parent.mkdir(exist_ok=True)
@@ -113,6 +118,17 @@ def build(page: Path) -> Path:
     return out
 
 
+def live_issues() -> set[int]:
+    """Issues whose date in src/data/trust-layer.ts has come (03:30 UTC on that day)."""
+    data = (ROOT / "src" / "data" / "trust-layer.ts").read_text(encoding="utf-8")
+    data = "\n".join(l for l in data.split("\n") if not l.lstrip().startswith("//"))
+    now = datetime.now(timezone.utc)
+    return {int(n) for n, d in re.findall(r'issue: (\d+),\s+date: "(\d{4}-\d\d-\d\d)"', data)
+            if datetime.fromisoformat(d + "T03:30:00+00:00") <= now}
+
+
 if __name__ == "__main__":
-    for page in sorted((ROOT / "src" / "pages" / "trust-layer").glob("[0-9]*.astro")):
-        print(build(page).relative_to(ROOT))
+    live = live_issues()
+    for page in sorted((ROOT / "src" / "editions").glob("[0-9]*.astro")):
+        if "--all" in sys.argv or int(page.stem) in live:
+            print(build(page).relative_to(ROOT))

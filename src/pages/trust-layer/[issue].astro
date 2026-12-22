@@ -1,0 +1,18 @@
+---
+// One page per live edition. The edition itself is src/editions/NN.astro.
+// Only editions whose date has come are in `editions`, so a scheduled one gets no page.
+import { editions } from "../../data/trust-layer";
+
+export async function getStaticPaths() {
+  const modules = import.meta.glob("../../editions/*.astro");
+  return editions.map(e => {
+    const load = modules[`../../editions/${e.issue}.astro`];
+    if (!load) throw new Error(`Trust Layer ${e.issue} is in src/data/trust-layer.ts but src/editions/${e.issue}.astro is missing`);
+    return { params: { issue: String(e.issue) }, props: { load } };
+  });
+}
+
+const { load } = Astro.props;
+const { default: Edition } = await load();
+---
+<Edition />
