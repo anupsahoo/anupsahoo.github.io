@@ -3,6 +3,12 @@ name: Deploy to GitHub Pages
 on:
   push:
     branches: ["master"]
+  # Rebuild every day at 03:35 UTC (09:05 IST). A Trust Layer edition whose date has come
+  # (src/data/trust-layer.ts, live from 03:30 UTC on its date) appears with nobody pushing anything.
+  # GitHub disables scheduled workflows in a public repo after 60 days without repo activity.
+  # If that happens, re-enable it on the Actions tab, or push any commit before the 60 days run out.
+  schedule:
+    - cron: "35 3 * * *"
   workflow_dispatch:
 
 permissions:
