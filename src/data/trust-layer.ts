@@ -47,4 +47,13 @@ export const editions = [
     cover: "/trust-layer/20/TL_20_cover.webp",
     folder: "tl-20-team",
   },
+  {
+    issue: 21,
+    href: "/trust-layer/21",
+    title: "My Agent Got Worse. My Score Did Not.",
+    number: "94% to 52%",
+    line: "refund answers right, week 1 to week 10. The reported score was 92.8% both weeks.",
+    cover: "/trust-layer/21/TL_21_cover.webp",
+    folder: "tl-21-drift",
+  },
 ];
