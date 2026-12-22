@@ -131,7 +131,7 @@ export const allEditions: Edition[] = [
     href: "/trust-layer/25",
     title: "My Agent Gave Up. Nobody Was Told.",
     number: "71 of 400",
-    line: "tickets ended with the work not done, nobody holding them and the customer not told. A close step and a step budget took it to 3.",
+    line: "tickets ended with the work not done, nobody holding them and the customer told nothing true. A close step, a step budget and a sweep took it to 0.",
     cover: "/trust-layer/25/TL_25_cover.webp",
     folder: "tl-25-giveup",
   },
