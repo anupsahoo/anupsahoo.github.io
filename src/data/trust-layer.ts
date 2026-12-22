@@ -125,18 +125,16 @@ export const allEditions: Edition[] = [
     cover: "/trust-layer/24/TL_24_cover.webp",
     folder: "tl-24-cost",
   },
-  // Edition 25 goes live on 2027-02-16. To add it, see "Schedule an edition" in README.md:
-  // add src/editions/25.astro and public/trust-layer/25/TL_25_cover.webp, then fill in and uncomment this entry.
-  // {
-  //   issue: 25,
-  //   date: "2027-02-16",
-  //   href: "/trust-layer/25",
-  //   title: "",
-  //   number: "",
-  //   line: "",
-  //   cover: "/trust-layer/25/TL_25_cover.webp",
-  //   folder: "tl-25-",
-  // },
+  {
+    issue: 25,
+    date: "2027-02-16",
+    href: "/trust-layer/25",
+    title: "My Agent Gave Up. Nobody Was Told.",
+    number: "71 of 400",
+    line: "tickets ended with the work not done, nobody holding them and the customer told nothing true, on the worst of 100 seeds. A close step, a step budget and a sweep took it to 0.",
+    cover: "/trust-layer/25/TL_25_cover.webp",
+    folder: "tl-25-giveup",
+  },
 ];
 
 const NOW = publishNow();

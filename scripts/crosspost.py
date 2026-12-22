@@ -23,6 +23,10 @@ SITE = "https://anupsahoo.github.io"
 REPO = "https://github.com/anupsahoo/trust-layer"
 NEWSLETTER = "https://www.linkedin.com/newsletters/the-trust-layer-7470785250013388800/"
 TAGS = "ai, agents, testing, python"
+# How readers run the edition's check on their own logs, where the default below is not true for an edition.
+CHECK_LINE = {
+    "25": "The same check runs on your own agent's logs with `trustlayer-evals giveup`, from `pip install \"trustlayer-evals>=0.7.0\"`.",
+}
 
 
 class ToMarkdown(HTMLParser):
@@ -31,6 +35,7 @@ class ToMarkdown(HTMLParser):
         self.page_url, self.out, self.buf = page_url, [], []
         self.in_pre = self.in_run = self.in_caption = False
         self.lang, self.href, self.images = "", "", []
+        self.table, self.row = None, None
 
     def flush(self, wrap: str = "{}") -> None:
         text = "".join(self.buf).strip()
@@ -62,6 +67,12 @@ class ToMarkdown(HTMLParser):
             self.buf.append("[")
         elif tag in ("p", "h2", "h3"):
             self.buf = []
+        elif tag == "table":
+            self.table = []
+        elif tag == "tr":
+            self.row = []
+        elif tag in ("th", "td"):
+            self.buf = []
 
     def handle_endtag(self, tag):
         if tag == "div" and self.in_run:
@@ -86,6 +97,16 @@ class ToMarkdown(HTMLParser):
             self.flush("## {}")
         elif tag == "h3":
             self.flush("### {}")
+        elif tag in ("th", "td") and self.row is not None:
+            self.row.append("".join(self.buf).strip().replace("|", "\\|"))
+            self.buf = []
+        elif tag == "tr" and self.table is not None:
+            self.table.append(self.row)
+        elif tag == "table" and self.table:
+            lines = ["| " + " | ".join(r) + " |" for r in self.table]
+            lines.insert(1, "|" + "---|" * len(self.table[0]))
+            self.out.append("\n".join(lines))
+            self.table = None
 
     def handle_data(self, data):
         self.buf.append(data)
@@ -104,10 +125,11 @@ def build(page: Path) -> Path:
     if cover and blocks and blocks[0].endswith(f"({cover})"):
         blocks = blocks[1:]                      # the cover goes in the front matter
     folder = re.search(r"trust-layer/tree/main/editions/([a-z0-9-]+)", src)
+    check_line = CHECK_LINE.get(n, "The same check runs on your own agent's logs with `check.py`.")
     foot = [
         "---",
         f"*This is edition {n} of The Trust Layer. It was first published at [{url.replace('https://', '')}]({url}), where every step runs live in your browser.*",
-        f"*The code is in [anupsahoo/trust-layer]({REPO + ('/tree/main/editions/' + folder.group(1) if folder else '')}). The same check runs on your own agent's logs with `check.py`.*",
+        f"*The code is in [anupsahoo/trust-layer]({REPO + ('/tree/main/editions/' + folder.group(1) if folder else '')}). {check_line}*",
         f"*I publish one edition every two weeks. [Subscribe to The Trust Layer]({NEWSLETTER}).*",
     ]
     front = ["---", f"title: {json.dumps(title, ensure_ascii=False)}", "published: false", f"description: {json.dumps(description, ensure_ascii=False)}",
