@@ -1,11 +1,12 @@
 import { defineConfig } from 'astro/config';
 import mdx from '@astrojs/mdx';
-import tailwind from '@astrojs/tailwind';
 
 export default defineConfig({
   site: 'https://anupsahoo.github.io',
   output: 'static',
-  integrations: [mdx(), tailwind()],
+  // Astro 7 strips the whitespace between inline elements; keep it, so links and words never run together.
+  compressHTML: false,
+  integrations: [mdx()],
   build: {
     format: 'file'
   },
