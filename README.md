@@ -1,6 +1,6 @@
 # Beyond Models
 
-The source of [anupsahoo.github.io](https://anupsahoo.github.io), the blog behind [The Trust Layer](https://anupsahoo.github.io/trust-layer), a weekly newsletter on evals and agent reliability by Anup Sahoo.
+The source of [anupsahoo.github.io](https://anupsahoo.github.io), the blog behind [The Trust Layer](https://anupsahoo.github.io/trust-layer), a biweekly newsletter on evals and agent reliability by Anup Sahoo.
 
 Every Trust Layer edition on the site runs its code live in the browser. The same scripts live in [anupsahoo/trust-layer](https://github.com/anupsahoo/trust-layer), with a `check.py` that runs the checks on your own agent's logs.
 
