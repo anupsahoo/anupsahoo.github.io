@@ -26,6 +26,10 @@ TAGS = "ai, agents, testing, python"
 # How readers run the edition's check on their own logs, where the default below is not true for an edition.
 CHECK_LINE = {
     "25": "The same check runs on your own agent's logs with `trustlayer-evals giveup`, from `pip install \"trustlayer-evals>=0.7.0\"`.",
+    "26": "The same check runs on your own agent's logs with `trustlayer-evals giveup --handoff-age 24`, from `pip install \"trustlayer-evals>=0.8.0\"`.",
+    "27": "The same check runs on your own agent's logs with `trustlayer-evals approvals`, from `pip install \"trustlayer-evals>=0.8.0\"`.",
+    "28": "The same check runs on your own records with `trustlayer-evals audit`, from `pip install \"trustlayer-evals>=0.8.0\"`.",
+    "29": "Your own runs from the benchmark go through the same checks with `trustlayer-evals adapt tau2`, from `pip install \"trustlayer-evals>=0.8.0\"`.",
 }
 
 
